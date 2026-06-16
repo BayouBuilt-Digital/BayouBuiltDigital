@@ -1407,6 +1407,24 @@ nav {
     margin-bottom: 2.5rem;
 }
 
+.contact-direct {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted-dim);
+    margin-bottom: 2rem;
+}
+
+.contact-direct a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201, 149, 42, 0.4);
+}
+
+.contact-direct a:hover {
+    border-bottom-color: var(--gold);
+}
+
 .form-trust {
     font-family: 'Inter', sans-serif;
     font-size: 0.72rem;
