@@ -1602,6 +1602,23 @@ footer {
 
 .footer-nav a:hover { color: var(--teal); }
 
+.footer-social {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    color: var(--muted-dim);
+    transition: color 0.2s, transform 0.15s;
+}
+
+.footer-social a:hover {
+    color: var(--teal);
+    transform: translateY(-2px);
+}
+
 .footer-copy {
     font-family: 'Inter', sans-serif;
     font-size: 0.62rem;
@@ -1634,6 +1651,7 @@ footer {
 .btn:focus-visible,
 .nav-links a:focus-visible,
 .footer-nav a:focus-visible,
+.footer-social a:focus-visible,
 .nav-toggle:focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 3px;
