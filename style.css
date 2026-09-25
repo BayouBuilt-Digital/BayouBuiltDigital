@@ -130,7 +130,7 @@ ul { list-style: none; }
 /* ============================================
    NAV
    ============================================ */
-nav {
+body > nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -1126,7 +1126,7 @@ nav {
 
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5px;
     background: var(--teal-border);
     border: 1px solid var(--teal-border);
@@ -1602,6 +1602,23 @@ footer {
 
 .footer-nav a:hover { color: var(--teal); }
 
+.footer-social {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    color: var(--muted-dim);
+    transition: color 0.2s, transform 0.15s;
+}
+
+.footer-social a:hover {
+    color: var(--teal);
+    transform: translateY(-2px);
+}
+
 .footer-copy {
     font-family: 'Inter', sans-serif;
     font-size: 0.62rem;
@@ -1634,6 +1651,7 @@ footer {
 .btn:focus-visible,
 .nav-links a:focus-visible,
 .footer-nav a:focus-visible,
+.footer-social a:focus-visible,
 .nav-toggle:focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 3px;
@@ -1739,7 +1757,7 @@ footer {
    RESPONSIVE — 768px
    ============================================ */
 @media (max-width: 768px) {
-    nav { padding: 1.25rem 1.75rem; }
+    body > nav { padding: 1.25rem 1.75rem; }
 
     .nav-toggle { display: flex; }
 
@@ -1778,7 +1796,7 @@ footer {
     .reviews-section,
     .contact-bg { padding: 5rem 2rem; }
 
-    .team-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
     .process-timeline {
         grid-template-columns: 1fr;
         gap: 0;
