@@ -130,7 +130,7 @@ ul { list-style: none; }
 /* ============================================
    NAV
    ============================================ */
-nav {
+body > nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -1757,7 +1757,7 @@ footer {
    RESPONSIVE — 768px
    ============================================ */
 @media (max-width: 768px) {
-    nav { padding: 1.25rem 1.75rem; }
+    body > nav { padding: 1.25rem 1.75rem; }
 
     .nav-toggle { display: flex; }
 
