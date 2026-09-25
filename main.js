@@ -61,13 +61,13 @@
   });
 })();
 
-// ── CONTACT FORM (Web3Forms) ────────────────
+// ── CONTACT FORM (mailto) ───────────────────
 (function () {
   var form = document.getElementById('contact-form');
   if (!form || form.tagName !== 'FORM') return;
 
-  var btn    = document.getElementById('contact-submit-btn');
   var status = document.getElementById('form-status');
+  var EMAIL_TO = 'contact@bayoubuilt-digital.com';
 
   function setStatus(msg, ok) {
     if (!status) return;
@@ -84,35 +84,22 @@
     if (!form.checkValidity()) {
       var firstInvalid = form.querySelector(':invalid');
       if (firstInvalid && typeof firstInvalid.focus === 'function') firstInvalid.focus();
-      setStatus('Please complete every field with a valid email and phone number.', false);
+      setStatus('Please complete every field.', false);
       return;
     }
 
-    var originalLabel = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    if (status) status.hidden = true;
+    var v = function (id) { return form.querySelector('#' + id).value.trim(); };
+    var name = v('cf-name'), business = v('cf-business');
+    var subject = 'New Project Inquiry from ' + name + ' — ' + business;
+    var body = 'Name: ' + name + '\n'
+             + 'Business: ' + business + '\n'
+             + 'Phone: ' + v('cf-phone') + '\n\n'
+             + v('cf-message');
 
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (data && data.success) {
-          form.reset();
-          setStatus("Thanks! Your message is on its way — we'll be in touch within one business day.", true);
-        } else {
-          setStatus((data && data.message) || 'Something went wrong. Please email contact@bayoubuilt-digital.com instead.', false);
-        }
-      })
-      .catch(function () {
-        setStatus('Network error — please email contact@bayoubuilt-digital.com instead.', false);
-      })
-      .finally(function () {
-        btn.disabled = false;
-        btn.textContent = originalLabel;
-      });
+    window.location.href = 'mailto:' + EMAIL_TO
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+
+    setStatus('Your email app should open with your message ready — just hit send. If nothing opened, email ' + EMAIL_TO + ' directly.', true);
   });
 })();
