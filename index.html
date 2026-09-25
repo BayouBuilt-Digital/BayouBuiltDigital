@@ -8,7 +8,7 @@
   <meta name="keywords" content="web design Maurice LA, custom website Vermilion Parish, small business website Lafayette LA, web design Abbeville Louisiana, affordable web design Acadiana, website designer South Louisiana, custom website Louisiana, BayouBuilt Digital, local business website Maurice Louisiana, custom web design Lafayette" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://bayoubuilt-digital.com/" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none';" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bayoubuilt-digital.com/" />
   <meta property="og:site_name" content="BayouBuilt Digital" />
@@ -369,15 +369,6 @@
       <p class="contact-direct">Prefer to email us directly? <a href="mailto:contact@bayoubuilt-digital.com">contact@bayoubuilt-digital.com</a></p>
       <form class="contact-form" id="contact-form" novalidate>
 
-        <!-- Web3Forms: delivers to contact@bayoubuilt-digital.com.
-             access_key is publishable by design (only allows submitting to the
-             associated mailbox). Manage at web3forms.com. -->
-        <input type="hidden" name="access_key" value="7fcfd404-1f2e-4786-8f2a-20367715bf06" />
-        <input type="hidden" name="subject" value="New Project Inquiry — BayouBuilt Digital website" />
-        <input type="hidden" name="from_name" value="BayouBuilt Digital Website" />
-        <!-- Honeypot spam trap (must stay empty) -->
-        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
         <div class="form-row">
           <div class="form-field">
             <label class="form-label" for="cf-name">Your Name</label>
@@ -389,15 +380,9 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-field">
-            <label class="form-label" for="cf-phone">Phone Number</label>
-            <input class="form-input" type="tel" id="cf-phone" name="phone" required maxlength="20" autocomplete="tel" />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="cf-email">Email Address</label>
-            <input class="form-input" type="email" id="cf-email" name="email" required maxlength="254" autocomplete="email" />
-          </div>
+        <div class="form-field">
+          <label class="form-label" for="cf-phone">Phone Number</label>
+          <input class="form-input" type="tel" id="cf-phone" name="phone" required maxlength="20" autocomplete="tel" />
         </div>
 
         <div class="form-field">
