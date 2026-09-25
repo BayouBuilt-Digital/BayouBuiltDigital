@@ -1126,7 +1126,7 @@ nav {
 
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5px;
     background: var(--teal-border);
     border: 1px solid var(--teal-border);
@@ -1778,7 +1778,7 @@ footer {
     .reviews-section,
     .contact-bg { padding: 5rem 2rem; }
 
-    .team-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
     .process-timeline {
         grid-template-columns: 1fr;
         gap: 0;
