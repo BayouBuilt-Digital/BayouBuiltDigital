@@ -1601,6 +1601,7 @@ footer {
     display: flex;
     justify-content: center;
     margin-bottom: 1.25rem;
+    gap: 1.25rem;
 }
 
 .footer-social a {
