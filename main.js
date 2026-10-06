@@ -61,6 +61,66 @@
   });
 })();
 
+// ── WORK CAROUSEL ───────────────────────────
+(function () {
+  var carousel = document.querySelector('.work-carousel');
+  if (!carousel) return;
+
+  var track  = carousel.querySelector('.carousel-track');
+  var slides = carousel.querySelectorAll('.carousel-slide');
+  var dots   = carousel.querySelectorAll('.carousel-dot');
+  var prev   = carousel.querySelector('.carousel-arrow--prev');
+  var next   = carousel.querySelector('.carousel-arrow--next');
+  var count  = slides.length;
+  var index  = 0;
+
+  function goTo(i) {
+    index = (i + count) % count;
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.style.transform = 'translateX(calc(' + (-index * 100) + '% - ' + (index * gap) + 'px))';
+
+    slides.forEach(function (slide, n) {
+      var active = n === index;
+      slide.setAttribute('aria-hidden', String(!active));
+      slide.inert = !active;
+    });
+    dots.forEach(function (dot, n) {
+      if (n === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  }
+
+  prev.addEventListener('click', function () { goTo(index - 1); });
+  next.addEventListener('click', function () { goTo(index + 1); });
+  dots.forEach(function (dot, n) {
+    dot.addEventListener('click', function () { goTo(n); });
+  });
+
+  carousel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+  });
+
+  // Swipe on touch devices
+  var startX = null, startY = null;
+  track.addEventListener('touchstart', function (e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(index + (dx < 0 ? 1 : -1));
+    startX = startY = null;
+  }, { passive: true });
+
+  // Gap is in px, so re-align when the breakpoint changes it
+  window.addEventListener('resize', function () { goTo(index); });
+
+  goTo(0);
+})();
+
 // ── CONTACT FORM (mailto) ───────────────────
 (function () {
   var form = document.getElementById('contact-form');

@@ -493,6 +493,96 @@ body > nav {
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 214, 143, 0.25), 0 0 40px rgba(0, 214, 143, 0.12);
 }
 
+/* --- Work Carousel --- */
+.work-carousel {
+    position: relative;
+}
+
+.carousel-viewport {
+    /* clip sideways only, with bleed room so the card's glow isn't cut off */
+    overflow-x: clip;
+    overflow-y: visible;
+    padding: 0 4rem;
+    margin: 0 -4rem;
+}
+
+.carousel-track {
+    display: flex;
+    align-items: stretch;
+    gap: 8rem;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: calc(50% - 1.75rem);
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--teal-border);
+    background: rgba(5, 12, 8, 0.85);
+    color: var(--teal);
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carousel-arrow--prev { left: -24px; }
+.carousel-arrow--next { right: -24px; }
+
+.carousel-arrow:hover {
+    background: var(--teal);
+    color: var(--black);
+    border-color: var(--teal);
+    box-shadow: 0 0 30px rgba(0, 214, 143, 0.35);
+}
+
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--teal-mid);
+    background: transparent;
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.carousel-dot:hover {
+    border-color: var(--teal);
+    background: var(--teal-faint);
+}
+
+.carousel-dot[aria-current="true"] {
+    width: 28px;
+    background: linear-gradient(90deg, var(--teal), var(--gold)) border-box;
+    border-color: transparent;
+}
+
 /* --- Second project card (reversed layout) --- */
 .project-card--reverse {
     margin-top: 3rem;
@@ -2001,6 +2091,20 @@ footer {
     }
 
     .project-card { padding: 2rem 1.5rem; }
+
+    /* Arrows flank the dots instead of overlapping the card text */
+    .carousel-arrow {
+        top: auto;
+        bottom: 0;
+        transform: none;
+        width: 40px;
+        height: 40px;
+    }
+    .carousel-arrow--prev { left: calc(50% - 6.5rem); }
+    .carousel-arrow--next { right: calc(50% - 6.5rem); }
+    .carousel-dots { margin-top: 2rem; min-height: 40px; align-items: center; }
+    .carousel-viewport { padding: 0 1.5rem; margin: 0 -1.5rem; }
+    .carousel-track { gap: 3rem; }
 
     .services-grid { grid-template-columns: 1fr; }
 
