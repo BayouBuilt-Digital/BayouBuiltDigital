@@ -1365,7 +1365,7 @@ body > nav {
 
 .reviews-cta {
     max-width: 680px;
-    margin: 2.5rem auto 0;
+    margin: 3rem auto 0;
     padding: 3rem 2.5rem;
     background: var(--surface);
     border: 1px solid var(--teal-border);
@@ -1392,6 +1392,44 @@ body > nav {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     text-align: left;
+}
+
+/* Featured review on the left; short review + CTA stacked on the right */
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+    text-align: left;
+}
+
+.reviews-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.reviews-side .reviews-cta {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    padding: 2rem;
+    gap: 1.5rem;
+    justify-content: center;
+    text-align: center;
+}
+
+.reviews-side .reviews-cta-text {
+    font-size: 0.9rem;
+}
+
+.review-card--featured {
+    padding: 2.5rem;
+    gap: 1.25rem;
+}
+
+.review-card--featured .review-text {
+    font-size: 1rem;
 }
 
 .review-card {
@@ -1421,6 +1459,9 @@ body > nav {
     color: var(--muted);
     flex: 1;
 }
+
+.review-text p + p { margin-top: 1rem; }
+.review-text strong { color: var(--cream); font-weight: 600; }
 
 .review-author {
     display: flex;
@@ -1806,6 +1847,9 @@ footer {
    RESPONSIVE — 1024px
    ============================================ */
 @media (max-width: 1024px) {
+    .reviews-layout { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
+    .review-card--featured { padding: 1.75rem; }
+
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .process-timeline {
         grid-template-columns: repeat(2, 1fr);
